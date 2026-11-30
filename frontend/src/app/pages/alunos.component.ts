@@ -8,7 +8,7 @@ import { ApiService } from '../services/api.service';
   standalone: true,
   imports: [CommonModule, FormsModule],
   template: `
-    <h2 style="margin-bottom: 20px;">Gestão de Alunos (RN05 - Histórico Preservado)</h2>
+    <h2 style="margin-bottom: 20px;">Gestão de Alunos</h2>
 
     <div *ngIf="erro" class="alert-error">{{ erro }}</div>
     <div *ngIf="sucesso" class="alert-success">{{ sucesso }}</div>
@@ -21,7 +21,7 @@ import { ApiService } from '../services/api.service';
           <input [(ngModel)]="novo.nome" placeholder="Ex: João Silva">
         </div>
         <div>
-          <label>CPF (11 dígitos)</label>
+          <label>CPF</label>
           <input [(ngModel)]="novo.cpf" maxlength="11" placeholder="12345678901">
         </div>
         <div>

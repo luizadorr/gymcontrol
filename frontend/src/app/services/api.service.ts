@@ -74,4 +74,12 @@ export class ApiService {
   registrarAcesso(idAluno: number): Observable<any> {
     return this.http.post(`${this.baseUrl}/acessos/registrar/${idAluno}`, {});
   }
+
+  baixarRelatorioPdf(mes?: string, idAluno?: number | null): Observable<Blob> {
+    const params = new URLSearchParams();
+    if (mes) params.set('mes', mes);
+    if (idAluno) params.set('idAluno', idAluno.toString());
+    const qs = params.toString() ? `?${params.toString()}` : '';
+    return this.http.get(`${this.baseUrl}/pagamentos/relatorio-pdf${qs}`, { responseType: 'blob' });
+  }
 }

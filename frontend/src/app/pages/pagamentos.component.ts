@@ -8,23 +8,29 @@ import { ApiService } from '../services/api.service';
   standalone: true,
   imports: [CommonModule, FormsModule],
   template: `
-    <h2 style="margin-bottom: 20px;">Controle Financeiro e Encargos (RN04 - <code>fn_valor_atualizado</code>)</h2>
+    <h2 style="margin-bottom: 20px;">Controle Financeiro e Encargos </h2>
 
     <div class="card">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
-        <h3>Parcelas Geradas</h3>
-        <div style="width:220px;">
-          <label>Forma de Pagamento na Baixa</label>
-          <select [(ngModel)]="formaPagamento">
-            <option value="PIX">PIX</option>
-            <option value="CARTAO_CREDITO">Cartão de Crédito</option>
-            <option value="CARTAO_DEBITO">Cartão de Débito</option>
-            <option value="DINHEIRO">Dinheiro</option>
-            <option value="BOLETO">Boleto</option>
+      <div class="grid-4" style="align-items: end;">
+        <div>
+          <label>Filtrar por Mês</label>
+          <input type="month" [(ngModel)]="filtroMes">
+        </div>
+        <div>
+          <label>Filtrar por Aluno</label>
+          <select [(ngModel)]="filtroAluno">
+            <option [ngValue]="null">Todos os Alunos</option>
+            <option *ngFor="let a of alunos" [ngValue]="a.idAluno">{{ a.nome }}</option>
           </select>
         </div>
+        <div style="display:flex; gap:8px;">
+          <button class="btn btn-dark" (click)="limparFiltros()">Limpar</button>
+          <button class="btn btn-primary" (click)="exportarPdf()">Exportar PDF</button>
+        </div>
       </div>
+    </div>
 
+    <div class="card">
       <table>
         <thead>
           <tr>
@@ -38,7 +44,7 @@ import { ApiService } from '../services/api.service';
           </tr>
         </thead>
         <tbody>
-          <tr *ngFor="let item of lista">
+          <tr *ngFor="let item of listaFiltrada">
             <td>{{ item.pagamento.matricula?.aluno?.nome }}</td>
             <td>{{ item.pagamento.numeroParcela }}/{{ item.pagamento.matricula?.plano?.duracaoMeses }}</td>
             <td>{{ item.pagamento.dataVencimento | date:'dd/MM/yyyy' }}</td>
@@ -74,9 +80,13 @@ import { ApiService } from '../services/api.service';
 export class PagamentosComponent implements OnInit {
   private api = inject(ApiService);
   lista: any[] = [];
+  alunos: any[] = [];
+  filtroMes = '';
+  filtroAluno: number | null = null;
   formaPagamento = 'PIX';
 
   ngOnInit() {
+    this.api.getAlunos().subscribe(res => this.alunos = res);
     this.carregar();
   }
 
@@ -84,7 +94,31 @@ export class PagamentosComponent implements OnInit {
     this.api.getPagamentos().subscribe(res => this.lista = res);
   }
 
+  get listaFiltrada() {
+    return this.lista.filter(item => {
+      const okAluno = !this.filtroAluno || item.pagamento.matricula?.aluno?.idAluno === this.filtroAluno;
+      const okMes = !this.filtroMes || item.pagamento.dataVencimento?.startsWith(this.filtroMes);
+      return okAluno && okMes;
+    });
+  }
+
+  limparFiltros() {
+    this.filtroMes = '';
+    this.filtroAluno = null;
+  }
+
   pagar(id: number) {
     this.api.darBaixaPagamento(id, this.formaPagamento).subscribe(() => this.carregar());
+  }
+
+  exportarPdf() {
+    this.api.baixarRelatorioPdf(this.filtroMes, this.filtroAluno).subscribe(blob => {
+      const url = window.URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `relatorio-financeiro-${this.filtroMes || 'geral'}.pdf`;
+      a.click();
+      window.URL.revokeObjectURL(url);
+    });
   }
 }

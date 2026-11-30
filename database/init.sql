@@ -243,3 +243,15 @@ INSERT INTO plano_modalidade (id_plano, id_modalidade) VALUES
 (2, 1), (2, 2),
 (3, 1), (3, 2), (3, 4), (3, 6),
 (4, 1), (4, 2), (4, 3), (4, 4), (4, 5), (4, 6);
+
+CREATE TABLE IF NOT EXISTS usuario (
+    id_usuario SERIAL PRIMARY KEY,
+    nome VARCHAR(100) NOT NULL,
+    login VARCHAR(50) NOT NULL UNIQUE,
+    senha VARCHAR(100) NOT NULL,
+    perfil VARCHAR(20) NOT NULL DEFAULT 'ADMIN'
+);
+
+INSERT INTO usuario (nome, login, senha, perfil)
+VALUES ('Administrador Gym Control', 'admin', '123456', 'ADMIN')
+ON CONFLICT (login) DO NOTHING;

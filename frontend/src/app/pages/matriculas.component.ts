@@ -8,13 +8,13 @@ import { ApiService } from '../services/api.service';
   standalone: true,
   imports: [CommonModule, FormsModule],
   template: `
-    <h2 style="margin-bottom: 20px;">Matrículas e Contratos (RN02, RN03 e RN06)</h2>
+    <h2 style="margin-bottom: 20px;">Matrículas e Contratos</h2>
 
     <div *ngIf="erro" class="alert-error">{{ erro }}</div>
     <div *ngIf="sucesso" class="alert-success">{{ sucesso }}</div>
 
     <div class="card">
-      <h3 style="margin-bottom: 14px;">Nova Matrícula (via <code>sp_realizar_matricula</code>)</h3>
+      <h3 style="margin-bottom: 14px;">Nova Matrícula</h3>
       <div class="grid-4">
         <div>
           <label>Aluno</label>
