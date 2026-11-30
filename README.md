@@ -17,6 +17,9 @@ Sistema de gestão financeira e operacional de academias desenvolvido para a dis
 
 ## 2. Modelagem do Banco de Dados
 
+<img width="1082" height="675" alt="PostgreSQL@localhost - gym_control - public" src="https://github.com/user-attachments/assets/5df65e6a-0dea-4c55-9531-14ccfd70bf28" />
+
+
 O banco de dados **`gym_control`** é composto por **9 tabelas** no total (7 entidades principais, 1 tabela associativa para resolução de relacionamento $N:N$ e 1 tabela de controle de autenticação administrativa).
 
 ### 2.1. Entidades e Atributos (Modelo Lógico Relacional)
